@@ -14,7 +14,8 @@ app.use(express.static("public"));
 const db = mysql.createConnection({
 	host: "localhost",
 	user: "root",
-	password: "chinna0425",
+	password: "9177@Trisha",
+	port:"3306",
 	database: "student_db",
 });
 
@@ -143,7 +144,7 @@ app.post("/login", (req, res) => {
 	const { email, password } = req.body;
 
 	const sql = `
-        SELECT * FROM student_register
+        SELECT userId,name,email  FROM student_register
         WHERE email = ? AND password = ?
     `;
 
